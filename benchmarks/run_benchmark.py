@@ -2,26 +2,23 @@
 """
 Navya Nyaya Benchmark Runner
 
-Compares three communication modes:
-  1. Baseline (plain LLM output)
-  2. Caveman (token-compressed output)
-  3. Navya Nyaya (structured formal logic)
+Compares two communication modes:
+  1. Baseline (standard LLM output)
+  2. Navya Nyaya (structured formal logic)
 
 Metrics:
   - Token count (output length)
-  - Precision score (criteria met / total criteria)
+  - Precision score (evaluation criteria met / total criteria)
   - Ambiguity count (vague words/phrases detected)
-  - Actionability score (does it tell you what to DO?)
-  - Structural density (information per token)
+  - Filler count (wasted pleasantry phrases)
+  - Structural density (formal reasoning markers per token)
 
 Usage:
   python benchmarks/run_benchmark.py                    # Score pre-recorded responses
-  python benchmarks/run_benchmark.py --generate         # Generate responses via API (requires ANTHROPIC_API_KEY)
-  python benchmarks/run_benchmark.py --results-only     # Just print results from last run
+  python benchmarks/run_benchmark.py --results-only     # Print results from last run
 """
 
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -67,7 +64,7 @@ STRUCTURE_MARKERS = {
 
 
 def count_tokens_approx(text: str) -> int:
-    """Approximate token count (words + punctuation clusters). Good enough for comparison."""
+    """Approximate token count (words + punctuation clusters)."""
     return len(re.findall(r"\S+", text))
 
 
@@ -97,23 +94,19 @@ def score_criteria(text: str, criteria: dict) -> dict:
     """
     Score how well a response meets evaluation criteria.
     Returns per-criterion scores (0 or 1) based on keyword/pattern matching.
-    This is a heuristic — real evaluation would use an LLM judge.
+    This is a heuristic — production evaluation should use an LLM judge.
     """
     text_lower = text.lower()
     scores = {}
 
     for criterion_key, criterion_desc in criteria.items():
-        # Extract key terms from the criterion description
         desc_lower = criterion_desc.lower()
         score = 0
 
-        # Heuristic: check if the response addresses the criterion's core concept
         if "must identify" in desc_lower or "must note" in desc_lower:
-            # Extract what should be identified
             key_terms = re.findall(r"must (?:identify|note) (.+?)(?:\s+as\b|\s*$)", desc_lower)
             if key_terms:
                 for term in key_terms:
-                    # Check for key words from the term in the response
                     words = [w for w in re.findall(r"\w+", term) if len(w) > 3]
                     if words and sum(1 for w in words if w in text_lower) >= len(words) * 0.4:
                         score = 1
@@ -150,7 +143,6 @@ def score_criteria(text: str, criteria: dict) -> dict:
             score = 1 if any(m in text_lower for m in ["→", "because", "therefore", "chain", "leads to"]) else 0
 
         elif "must treat" in desc_lower or "must distinguish" in desc_lower:
-            # Check for multiple distinct sections or categories
             score = 1 if text_lower.count("\n") > 3 else 0
 
         elif "must use" in desc_lower:
@@ -158,13 +150,12 @@ def score_criteria(text: str, criteria: dict) -> dict:
                 score = 1 if any(m in text_lower for m in ["→", "| when:", "| because:", "via:"]) else 0
 
         elif "should not" in desc_lower or "must not" in desc_lower:
-            # Negative criterion — check absence of something
             bad_terms = re.findall(r"(?:should not|must not) (.+?)(?:\s*$)", desc_lower)
             if bad_terms:
                 words = [w for w in re.findall(r"\w+", bad_terms[0]) if len(w) > 3]
                 score = 1 if not any(w in text_lower for w in words) else 0
             else:
-                score = 1  # Default pass for negative criteria
+                score = 1
 
         scores[criterion_key] = score
 
@@ -217,13 +208,13 @@ def load_responses(mode: str) -> dict:
 def run_benchmark():
     """Score all pre-recorded responses and produce results."""
     test_cases = load_test_cases()
-    modes = ["baseline", "caveman", "navya_nyaya"]
+    modes = ["baseline", "navya_nyaya"]
     all_results = {}
 
     for mode in modes:
         responses = load_responses(mode)
         if not responses:
-            print(f"  ⚠ No responses found for {mode} (create benchmarks/responses/{mode}.json)")
+            print(f"  Warning: No responses found for {mode} (create benchmarks/responses/{mode}.json)")
             continue
 
         mode_results = []
@@ -240,17 +231,15 @@ def run_benchmark():
                 "summary": summarize_results(mode_results),
             }
 
-    # Save results
     with open(RESULTS_FILE, "w") as f:
         json.dump(all_results, f, indent=2)
 
-    # Print comparison
     print_comparison(all_results)
     return all_results
 
 
 def summarize_results(results: list) -> dict:
-    """Compute aggregate metrics for a set of results."""
+    """Compute aggregate metrics."""
     n = len(results)
     if n == 0:
         return {}
@@ -270,14 +259,12 @@ def summarize_results(results: list) -> dict:
 
 def print_comparison(all_results: dict):
     """Print a formatted comparison table."""
-    print("\n" + "=" * 80)
+    print("\n" + "=" * 70)
     print("NAVYA NYAYA BENCHMARK RESULTS")
-    print("=" * 80)
+    print("=" * 70)
 
-    modes = ["baseline", "caveman", "navya_nyaya"]
-    headers = ["Metric", "Baseline", "Caveman", "Navya Nyaya"]
+    modes = ["baseline", "navya_nyaya"]
 
-    # Collect summaries
     summaries = {}
     for mode in modes:
         if mode in all_results:
@@ -299,47 +286,69 @@ def print_comparison(all_results: dict):
         ("Total Structure Markers", "total_structure_markers", "d"),
     ]
 
-    # Print header
     print(f"\n{'Metric':<28} ", end="")
     for mode in modes:
         label = mode.replace("_", " ").title()
         print(f"{label:>16}", end="")
-    print()
-    print("-" * 80)
+    print(f"{'Delta':>16}")
+    print("-" * 70)
 
-    # Print rows
     for label, key, fmt in metrics:
         print(f"{label:<28} ", end="")
+        vals = []
         for mode in modes:
             if mode in summaries and key in summaries[mode]:
                 val = summaries[mode][key]
                 print(f"{val:>16{fmt}}", end="")
+                vals.append(val)
             else:
                 print(f"{'—':>16}", end="")
+                vals.append(None)
+
+        # Print delta
+        if len(vals) == 2 and vals[0] is not None and vals[1] is not None:
+            delta = vals[1] - vals[0]
+            if "%" in fmt:
+                print(f"{delta:>+16{fmt}}", end="")
+            elif fmt == "d":
+                print(f"{delta:>+16d}", end="")
+            else:
+                print(f"{delta:>+16{fmt}}", end="")
         print()
 
-    print("-" * 80)
+    print("-" * 70)
 
-    # Token reduction comparison
-    if "baseline" in summaries and "caveman" in summaries:
-        baseline_tokens = summaries["baseline"]["avg_tokens"]
-        caveman_tokens = summaries["caveman"]["avg_tokens"]
-        if baseline_tokens > 0:
-            reduction = (1 - caveman_tokens / baseline_tokens) * 100
-            print(f"\nCaveman token reduction vs baseline: {reduction:.1f}%")
-
+    # Summary comparisons
     if "baseline" in summaries and "navya_nyaya" in summaries:
-        baseline_tokens = summaries["baseline"]["avg_tokens"]
-        nn_tokens = summaries["navya_nyaya"]["avg_tokens"]
-        if baseline_tokens > 0:
-            reduction = (1 - nn_tokens / baseline_tokens) * 100
-            print(f"Navya Nyaya token reduction vs baseline: {reduction:.1f}%")
+        bl = summaries["baseline"]
+        nn = summaries["navya_nyaya"]
 
-    if "caveman" in summaries and "navya_nyaya" in summaries:
-        caveman_prec = summaries["caveman"]["avg_precision"]
-        nn_prec = summaries["navya_nyaya"]["avg_precision"]
-        diff = (nn_prec - caveman_prec) * 100
-        print(f"Navya Nyaya precision gain vs caveman: {diff:+.1f} percentage points")
+        if bl["avg_tokens"] > 0:
+            token_delta = (1 - nn["avg_tokens"] / bl["avg_tokens"]) * 100
+            print(f"\nToken change vs baseline: {token_delta:+.1f}%")
+
+        prec_gain = (nn["avg_precision"] - bl["avg_precision"]) * 100
+        print(f"Precision gain vs baseline: {prec_gain:+.1f} percentage points")
+
+        amb_reduction = bl["avg_ambiguity_count"] - nn["avg_ambiguity_count"]
+        print(f"Ambiguity reduction: {amb_reduction:+.1f} vague phrases per response")
+
+        filler_reduction = bl["avg_filler_count"] - nn["avg_filler_count"]
+        print(f"Filler reduction: {filler_reduction:+.1f} filler phrases per response")
+
+        print(f"Structure markers added: {nn['total_structure_markers']} (baseline: {bl['total_structure_markers']})")
+
+    # Per-test breakdown
+    if "baseline" in all_results and "navya_nyaya" in all_results:
+        print(f"\n{'Test Case':<36} {'BL Prec':>8} {'NN Prec':>8} {'BL Tok':>8} {'NN Tok':>8}")
+        print("-" * 70)
+        bl_tests = {r["test_id"]: r for r in all_results["baseline"]["individual"]}
+        nn_tests = {r["test_id"]: r for r in all_results["navya_nyaya"]["individual"]}
+        for test_id in bl_tests:
+            if test_id in nn_tests:
+                bl = bl_tests[test_id]
+                nn = nn_tests[test_id]
+                print(f"{bl['test_name']:<36} {bl['precision_score']:>7.0%} {nn['precision_score']:>8.0%} {bl['tokens']:>8} {nn['tokens']:>8}")
 
     print()
 
@@ -347,6 +356,15 @@ def print_comparison(all_results: dict):
 if __name__ == "__main__":
     if "--help" in sys.argv or "-h" in sys.argv:
         print(__doc__)
+        sys.exit(0)
+
+    if "--results-only" in sys.argv:
+        if RESULTS_FILE.exists():
+            with open(RESULTS_FILE) as f:
+                all_results = json.load(f)
+            print_comparison(all_results)
+        else:
+            print("No results file found. Run without --results-only first.")
         sys.exit(0)
 
     print("Running Navya Nyaya Benchmark...")
