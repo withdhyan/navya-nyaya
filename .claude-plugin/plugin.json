@@ -1,0 +1,8 @@
+{
+  "name": "navya-nyaya",
+  "description": "Structured, precise communication using Navya Nyaya formal logic. Eliminates ambiguity in reasoning through property-location triples, explicit limitors, structured negation, inference chains with grounding, and fallacy detection.",
+  "author": {
+    "name": "withdhyan",
+    "url": "https://github.com/withdhyan"
+  }
+}

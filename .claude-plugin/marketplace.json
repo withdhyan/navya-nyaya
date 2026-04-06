@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "navya-nyaya",
+  "description": "Formal precision in AI communication using Navya Nyaya logic. Not token compression — semantic compression. Every claim is a qualified triple, every inference is a grounded chain, every negation is structured, every fallacy is flagged.",
+  "owner": {
+    "name": "withdhyan",
+    "url": "https://github.com/withdhyan"
+  },
+  "plugins": [
+    {
+      "name": "navya-nyaya",
+      "description": "Structured reasoning via 13th-century Indian formal logic. Triples, limitors, vyapti chains, fallacy detection. Zero ambiguity.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
