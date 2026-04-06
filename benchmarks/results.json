@@ -1,0 +1,947 @@
+{
+  "baseline": {
+    "individual": [
+      {
+        "tokens": 161,
+        "ambiguity_count": 3,
+        "filler_count": 3,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_property": 1,
+          "identifies_relation": 1,
+          "states_conditions": 1,
+          "provides_positive_example": 0,
+          "provides_negative_example": 0,
+          "identifies_absence": 1,
+          "states_source": 0
+        },
+        "precision_score": 0.625,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0186,
+        "filler_rate": 0.0186,
+        "test_id": "bug-report-01",
+        "test_name": "Null reference in user service"
+      },
+      {
+        "tokens": 137,
+        "ambiguity_count": 2,
+        "filler_count": 2,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_property": 1,
+          "identifies_relation": 0,
+          "states_conditions": 0,
+          "provides_positive_example": 0,
+          "provides_negative_example": 1,
+          "identifies_absence": 1,
+          "detects_no_false_positive": 1
+        },
+        "precision_score": 0.625,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0146,
+        "filler_rate": 0.0146,
+        "test_id": "security-review-01",
+        "test_name": "SQL injection in query function"
+      },
+      {
+        "tokens": 184,
+        "ambiguity_count": 3,
+        "filler_count": 1,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_tradeoff": 0,
+          "states_conditions": 0,
+          "provides_positive_example": 0,
+          "provides_negative_example": 0,
+          "flags_false_reasoning": 0,
+          "attributes_source": 0
+        },
+        "precision_score": 0.143,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0163,
+        "filler_rate": 0.0054,
+        "test_id": "architecture-decision-01",
+        "test_name": "Redis vs Postgres for session storage"
+      },
+      {
+        "tokens": 160,
+        "ambiguity_count": 0,
+        "filler_count": 1,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_property": 1,
+          "identifies_relation": 1,
+          "states_conditions": 1,
+          "provides_positive_example": 1,
+          "provides_negative_example": 1,
+          "identifies_absence": 1,
+          "inference_chain": 1
+        },
+        "precision_score": 1.0,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0063,
+        "test_id": "code-explanation-01",
+        "test_name": "React useEffect cleanup"
+      },
+      {
+        "tokens": 167,
+        "ambiguity_count": 2,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_property": 1,
+          "identifies_relation": 1,
+          "states_conditions": 1,
+          "provides_positive_example": 0,
+          "provides_negative_example": 1,
+          "inference_chain": 1,
+          "flags_false_reasoning": 1
+        },
+        "precision_score": 0.875,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.012,
+        "filler_rate": 0.0,
+        "test_id": "debugging-01",
+        "test_name": "Race condition in concurrent writes"
+      },
+      {
+        "tokens": 159,
+        "ambiguity_count": 2,
+        "filler_count": 1,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_property": 0,
+          "identifies_relation": 1,
+          "states_conditions": 1,
+          "provides_positive_example": 1,
+          "provides_negative_example": 1,
+          "inference_chain": 1,
+          "identifies_absence": 1
+        },
+        "precision_score": 0.875,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0126,
+        "filler_rate": 0.0063,
+        "test_id": "performance-01",
+        "test_name": "Slow API endpoint"
+      },
+      {
+        "tokens": 159,
+        "ambiguity_count": 6,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "detects_fallacy": 0,
+          "identifies_missing_conditions": 0,
+          "provides_positive_example": 1,
+          "provides_negative_example": 1,
+          "states_correction": 1
+        },
+        "precision_score": 0.6,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0377,
+        "filler_rate": 0.0,
+        "test_id": "vague-claim-01",
+        "test_name": "Vague performance claim"
+      },
+      {
+        "tokens": 142,
+        "ambiguity_count": 1,
+        "filler_count": 1,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "classifies_prior_absence": 0,
+          "classifies_posterior_absence": 0,
+          "classifies_absolute_absence": 0,
+          "distinguishes_types": 1,
+          "identifies_actionability": 0
+        },
+        "precision_score": 0.2,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.007,
+        "filler_rate": 0.007,
+        "test_id": "negation-precision-01",
+        "test_name": "Multiple types of 'not working'"
+      },
+      {
+        "tokens": 170,
+        "ambiguity_count": 3,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "builds_chain": 0,
+          "identifies_subject": 1,
+          "states_conditions": 0,
+          "provides_positive_example": 0,
+          "provides_negative_example": 0,
+          "identifies_temporal": 1,
+          "attributes_source": 0
+        },
+        "precision_score": 0.286,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0176,
+        "filler_rate": 0.0,
+        "test_id": "multi-step-reasoning-01",
+        "test_name": "Diagnosing a production outage"
+      },
+      {
+        "tokens": 166,
+        "ambiguity_count": 0,
+        "filler_count": 1,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "structured_format": 0,
+          "identifies_two_causes": 1,
+          "states_conditions": 0,
+          "provides_fix_direction": 1,
+          "actionable_by_machine": 0,
+          "no_wasted_tokens": 0
+        },
+        "precision_score": 0.333,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.006,
+        "test_id": "agent-message-01",
+        "test_name": "Structured handoff between agents"
+      }
+    ],
+    "summary": {
+      "test_count": 10,
+      "avg_tokens": 160.5,
+      "avg_precision": 0.556,
+      "avg_ambiguity_count": 2.2,
+      "avg_filler_count": 1.0,
+      "avg_structural_density": 0.0,
+      "avg_ambiguity_rate": 0.0136,
+      "avg_filler_rate": 0.0064,
+      "total_structure_markers": 0
+    }
+  },
+  "caveman": {
+    "individual": [
+      {
+        "tokens": 38,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_property": 1,
+          "identifies_relation": 1,
+          "states_conditions": 1,
+          "provides_positive_example": 0,
+          "provides_negative_example": 0,
+          "identifies_absence": 0,
+          "states_source": 0
+        },
+        "precision_score": 0.5,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "bug-report-01",
+        "test_name": "Null reference in user service"
+      },
+      {
+        "tokens": 39,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_property": 1,
+          "identifies_relation": 1,
+          "states_conditions": 0,
+          "provides_positive_example": 0,
+          "provides_negative_example": 1,
+          "identifies_absence": 0,
+          "detects_no_false_positive": 1
+        },
+        "precision_score": 0.625,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "security-review-01",
+        "test_name": "SQL injection in query function"
+      },
+      {
+        "tokens": 32,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "identifies_subject": 0,
+          "identifies_tradeoff": 0,
+          "states_conditions": 0,
+          "provides_positive_example": 0,
+          "provides_negative_example": 0,
+          "flags_false_reasoning": 0,
+          "attributes_source": 0
+        },
+        "precision_score": 0.0,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "architecture-decision-01",
+        "test_name": "Redis vs Postgres for session storage"
+      },
+      {
+        "tokens": 46,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_property": 1,
+          "identifies_relation": 1,
+          "states_conditions": 0,
+          "provides_positive_example": 0,
+          "provides_negative_example": 0,
+          "identifies_absence": 1,
+          "inference_chain": 1
+        },
+        "precision_score": 0.625,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "code-explanation-01",
+        "test_name": "React useEffect cleanup"
+      },
+      {
+        "tokens": 39,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_property": 1,
+          "identifies_relation": 1,
+          "states_conditions": 0,
+          "provides_positive_example": 0,
+          "provides_negative_example": 0,
+          "inference_chain": 1,
+          "flags_false_reasoning": 0
+        },
+        "precision_score": 0.5,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "debugging-01",
+        "test_name": "Race condition in concurrent writes"
+      },
+      {
+        "tokens": 32,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "identifies_subject": 0,
+          "identifies_property": 0,
+          "identifies_relation": 1,
+          "states_conditions": 1,
+          "provides_positive_example": 1,
+          "provides_negative_example": 1,
+          "inference_chain": 1,
+          "identifies_absence": 1
+        },
+        "precision_score": 0.75,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "performance-01",
+        "test_name": "Slow API endpoint"
+      },
+      {
+        "tokens": 30,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "detects_fallacy": 0,
+          "identifies_missing_conditions": 0,
+          "provides_positive_example": 1,
+          "provides_negative_example": 0,
+          "states_correction": 1
+        },
+        "precision_score": 0.4,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "vague-claim-01",
+        "test_name": "Vague performance claim"
+      },
+      {
+        "tokens": 42,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "classifies_prior_absence": 0,
+          "classifies_posterior_absence": 0,
+          "classifies_absolute_absence": 0,
+          "distinguishes_types": 1,
+          "identifies_actionability": 0
+        },
+        "precision_score": 0.2,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "negation-precision-01",
+        "test_name": "Multiple types of 'not working'"
+      },
+      {
+        "tokens": 45,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "builds_chain": 1,
+          "identifies_subject": 1,
+          "states_conditions": 0,
+          "provides_positive_example": 0,
+          "provides_negative_example": 0,
+          "identifies_temporal": 1,
+          "attributes_source": 0
+        },
+        "precision_score": 0.429,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "multi-step-reasoning-01",
+        "test_name": "Diagnosing a production outage"
+      },
+      {
+        "tokens": 48,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 0,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 0,
+          "attribution": 0
+        },
+        "total_structure_markers": 0,
+        "criteria_scores": {
+          "structured_format": 0,
+          "identifies_two_causes": 1,
+          "states_conditions": 0,
+          "provides_fix_direction": 0,
+          "actionable_by_machine": 0,
+          "no_wasted_tokens": 0
+        },
+        "precision_score": 0.167,
+        "structural_density": 0.0,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "agent-message-01",
+        "test_name": "Structured handoff between agents"
+      }
+    ],
+    "summary": {
+      "test_count": 10,
+      "avg_tokens": 39.1,
+      "avg_precision": 0.42,
+      "avg_ambiguity_count": 0.0,
+      "avg_filler_count": 0.0,
+      "avg_structural_density": 0.0,
+      "avg_ambiguity_rate": 0.0,
+      "avg_filler_rate": 0.0,
+      "total_structure_markers": 0
+    }
+  },
+  "navya_nyaya": {
+    "individual": [
+      {
+        "tokens": 161,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 3,
+          "limitor": 3,
+          "negation": 2,
+          "inference": 2,
+          "grounding": 4,
+          "fallacy": 0,
+          "attribution": 3
+        },
+        "total_structure_markers": 17,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_property": 1,
+          "identifies_relation": 1,
+          "states_conditions": 1,
+          "provides_positive_example": 0,
+          "provides_negative_example": 1,
+          "identifies_absence": 1,
+          "states_source": 0
+        },
+        "precision_score": 0.75,
+        "structural_density": 0.1056,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "bug-report-01",
+        "test_name": "Null reference in user service"
+      },
+      {
+        "tokens": 110,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 2,
+          "limitor": 1,
+          "negation": 3,
+          "inference": 2,
+          "grounding": 4,
+          "fallacy": 0,
+          "attribution": 4
+        },
+        "total_structure_markers": 16,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_property": 1,
+          "identifies_relation": 1,
+          "states_conditions": 1,
+          "provides_positive_example": 0,
+          "provides_negative_example": 1,
+          "identifies_absence": 1,
+          "detects_no_false_positive": 1
+        },
+        "precision_score": 0.875,
+        "structural_density": 0.1455,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "security-review-01",
+        "test_name": "SQL injection in query function"
+      },
+      {
+        "tokens": 186,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 5,
+          "limitor": 3,
+          "negation": 0,
+          "inference": 2,
+          "grounding": 8,
+          "fallacy": 3,
+          "attribution": 2
+        },
+        "total_structure_markers": 23,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_tradeoff": 0,
+          "states_conditions": 1,
+          "provides_positive_example": 1,
+          "provides_negative_example": 1,
+          "flags_false_reasoning": 1,
+          "attributes_source": 0
+        },
+        "precision_score": 0.714,
+        "structural_density": 0.1237,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "architecture-decision-01",
+        "test_name": "Redis vs Postgres for session storage"
+      },
+      {
+        "tokens": 145,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 2,
+          "limitor": 1,
+          "negation": 2,
+          "inference": 2,
+          "grounding": 4,
+          "fallacy": 0,
+          "attribution": 2
+        },
+        "total_structure_markers": 13,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_property": 1,
+          "identifies_relation": 1,
+          "states_conditions": 1,
+          "provides_positive_example": 1,
+          "provides_negative_example": 1,
+          "identifies_absence": 1,
+          "inference_chain": 1
+        },
+        "precision_score": 1.0,
+        "structural_density": 0.0897,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "code-explanation-01",
+        "test_name": "React useEffect cleanup"
+      },
+      {
+        "tokens": 161,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 1,
+          "limitor": 1,
+          "negation": 2,
+          "inference": 2,
+          "grounding": 4,
+          "fallacy": 3,
+          "attribution": 2
+        },
+        "total_structure_markers": 15,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_property": 1,
+          "identifies_relation": 1,
+          "states_conditions": 1,
+          "provides_positive_example": 0,
+          "provides_negative_example": 1,
+          "inference_chain": 1,
+          "flags_false_reasoning": 1
+        },
+        "precision_score": 0.875,
+        "structural_density": 0.0932,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "debugging-01",
+        "test_name": "Race condition in concurrent writes"
+      },
+      {
+        "tokens": 168,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 4,
+          "limitor": 2,
+          "negation": 4,
+          "inference": 2,
+          "grounding": 4,
+          "fallacy": 0,
+          "attribution": 2
+        },
+        "total_structure_markers": 18,
+        "criteria_scores": {
+          "identifies_subject": 1,
+          "identifies_property": 1,
+          "identifies_relation": 1,
+          "states_conditions": 1,
+          "provides_positive_example": 1,
+          "provides_negative_example": 1,
+          "inference_chain": 1,
+          "identifies_absence": 1
+        },
+        "precision_score": 1.0,
+        "structural_density": 0.1071,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "performance-01",
+        "test_name": "Slow API endpoint"
+      },
+      {
+        "tokens": 125,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 1,
+          "limitor": 1,
+          "negation": 0,
+          "inference": 2,
+          "grounding": 4,
+          "fallacy": 3,
+          "attribution": 3
+        },
+        "total_structure_markers": 14,
+        "criteria_scores": {
+          "detects_fallacy": 0,
+          "identifies_missing_conditions": 0,
+          "provides_positive_example": 1,
+          "provides_negative_example": 1,
+          "states_correction": 1
+        },
+        "precision_score": 0.6,
+        "structural_density": 0.112,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "vague-claim-01",
+        "test_name": "Vague performance claim"
+      },
+      {
+        "tokens": 141,
+        "ambiguity_count": 1,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 0,
+          "limitor": 0,
+          "negation": 13,
+          "inference": 0,
+          "grounding": 0,
+          "fallacy": 2,
+          "attribution": 6
+        },
+        "total_structure_markers": 21,
+        "criteria_scores": {
+          "classifies_prior_absence": 0,
+          "classifies_posterior_absence": 0,
+          "classifies_absolute_absence": 0,
+          "distinguishes_types": 1,
+          "identifies_actionability": 0
+        },
+        "precision_score": 0.2,
+        "structural_density": 0.1489,
+        "ambiguity_rate": 0.0071,
+        "filler_rate": 0.0,
+        "test_id": "negation-precision-01",
+        "test_name": "Multiple types of 'not working'"
+      },
+      {
+        "tokens": 199,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 3,
+          "limitor": 1,
+          "negation": 1,
+          "inference": 2,
+          "grounding": 6,
+          "fallacy": 2,
+          "attribution": 3
+        },
+        "total_structure_markers": 18,
+        "criteria_scores": {
+          "builds_chain": 1,
+          "identifies_subject": 1,
+          "states_conditions": 0,
+          "provides_positive_example": 1,
+          "provides_negative_example": 1,
+          "identifies_temporal": 1,
+          "attributes_source": 1
+        },
+        "precision_score": 0.857,
+        "structural_density": 0.0905,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "multi-step-reasoning-01",
+        "test_name": "Diagnosing a production outage"
+      },
+      {
+        "tokens": 159,
+        "ambiguity_count": 0,
+        "filler_count": 0,
+        "structure_counts": {
+          "triple": 3,
+          "limitor": 1,
+          "negation": 2,
+          "inference": 1,
+          "grounding": 4,
+          "fallacy": 0,
+          "attribution": 2
+        },
+        "total_structure_markers": 13,
+        "criteria_scores": {
+          "structured_format": 1,
+          "identifies_two_causes": 1,
+          "states_conditions": 0,
+          "provides_fix_direction": 0,
+          "actionable_by_machine": 0,
+          "no_wasted_tokens": 0
+        },
+        "precision_score": 0.333,
+        "structural_density": 0.0818,
+        "ambiguity_rate": 0.0,
+        "filler_rate": 0.0,
+        "test_id": "agent-message-01",
+        "test_name": "Structured handoff between agents"
+      }
+    ],
+    "summary": {
+      "test_count": 10,
+      "avg_tokens": 155.5,
+      "avg_precision": 0.72,
+      "avg_ambiguity_count": 0.1,
+      "avg_filler_count": 0.0,
+      "avg_structural_density": 0.1098,
+      "avg_ambiguity_rate": 0.0007,
+      "avg_filler_rate": 0.0,
+      "total_structure_markers": 168
+    }
+  }
+}

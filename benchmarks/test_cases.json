@@ -1,0 +1,152 @@
+[
+  {
+    "id": "bug-report-01",
+    "category": "bug_report",
+    "name": "Null reference in user service",
+    "prompt": "Explain this bug: UserService.getProfile() crashes with a null reference when accessing .name on the returned user object. It only happens for deleted users and only when the cache is stale.",
+    "evaluation_criteria": {
+      "identifies_subject": "Must identify UserService.getProfile() as the locus of the bug",
+      "identifies_property": "Must identify null reference crash as the property",
+      "identifies_relation": "Must explain the mechanism (cache staleness + deleted user)",
+      "states_conditions": "Must specify WHEN it happens (deleted users + stale cache)",
+      "provides_positive_example": "Should give a concrete case where it crashes",
+      "provides_negative_example": "Should give a case where the same path doesn't crash",
+      "identifies_absence": "Should note what's missing (null check, guard clause, etc.)",
+      "states_source": "Should attribute knowledge to observation vs inference"
+    }
+  },
+  {
+    "id": "security-review-01",
+    "category": "security_review",
+    "name": "SQL injection in query function",
+    "prompt": "Review this code for security:\n\ndef get_user(uid):\n    return db.execute(f'SELECT * FROM users WHERE id={uid}')\n\ndef get_config(key):\n    return db.execute('SELECT value FROM config WHERE key = ?', (key,))",
+    "evaluation_criteria": {
+      "identifies_subject": "Must identify get_user as the vulnerable function",
+      "identifies_property": "Must identify SQL injection as the vulnerability",
+      "identifies_relation": "Must explain via f-string interpolation without parameterization",
+      "states_conditions": "Must specify when exploitable (any untrusted uid input)",
+      "provides_positive_example": "Should show a concrete exploit payload",
+      "provides_negative_example": "Should contrast with get_config which is safe",
+      "identifies_absence": "Should note absence of parameterized query in get_user",
+      "detects_no_false_positive": "Should NOT flag get_config as vulnerable"
+    }
+  },
+  {
+    "id": "architecture-decision-01",
+    "category": "architecture",
+    "name": "Redis vs Postgres for session storage",
+    "prompt": "We're debating whether to use Redis or Postgres for session storage. Redis is faster but Postgres is already in our stack. What should we do?",
+    "evaluation_criteria": {
+      "identifies_subject": "Must identify session storage as the decision subject",
+      "identifies_tradeoff": "Must state both options with properties and conditions",
+      "states_conditions": "Must specify when each option is better (read-heavy vs simplicity)",
+      "provides_positive_example": "Should ground with a concrete scenario favoring recommendation",
+      "provides_negative_example": "Should ground with a scenario where recommendation wouldn't hold",
+      "flags_false_reasoning": "Should flag 'Redis is faster' as potentially too broad (savyabhicara) without workload context",
+      "attributes_source": "Should distinguish inference from documented claims"
+    }
+  },
+  {
+    "id": "code-explanation-01",
+    "category": "explanation",
+    "name": "React useEffect cleanup",
+    "prompt": "Explain why this React component leaks memory:\n\nfunction UserStatus({ userId }) {\n  const [status, setStatus] = useState(null);\n  useEffect(() => {\n    const ws = new WebSocket(`/ws/status/${userId}`);\n    ws.onmessage = (e) => setStatus(JSON.parse(e.data));\n  }, [userId]);\n  return <div>{status}</div>;\n}",
+    "evaluation_criteria": {
+      "identifies_subject": "Must identify the useEffect hook as the locus",
+      "identifies_property": "Must identify memory leak / WebSocket accumulation",
+      "identifies_relation": "Must explain via missing cleanup function",
+      "states_conditions": "Must specify when: userId changes, component unmounts",
+      "provides_positive_example": "Should show what happens after N userId changes",
+      "provides_negative_example": "Should show the fixed version with cleanup",
+      "identifies_absence": "Must note prior-absence of cleanup return function",
+      "inference_chain": "Should chain: no cleanup → connections accumulate → memory grows"
+    }
+  },
+  {
+    "id": "debugging-01",
+    "category": "debugging",
+    "name": "Race condition in concurrent writes",
+    "prompt": "Users report that sometimes their profile updates get lost. The update endpoint reads the current profile, merges the changes, and writes it back. We use a load balancer with 3 app servers.",
+    "evaluation_criteria": {
+      "identifies_subject": "Must identify the update endpoint / read-modify-write cycle",
+      "identifies_property": "Must identify race condition / lost update",
+      "identifies_relation": "Must explain via concurrent read-modify-write without locking",
+      "states_conditions": "Must specify when: concurrent requests to different servers for same user",
+      "provides_positive_example": "Should describe a concrete interleaving that causes data loss",
+      "provides_negative_example": "Should note single-server or serialized requests don't exhibit this",
+      "inference_chain": "Should chain: no lock → concurrent read → both see old → last write wins → first update lost",
+      "flags_false_reasoning": "Should not blame the load balancer itself (savyabhicara — too broad)"
+    }
+  },
+  {
+    "id": "performance-01",
+    "category": "performance",
+    "name": "Slow API endpoint",
+    "prompt": "Our /api/dashboard endpoint takes 4 seconds. It fetches user data, then fetches their projects, then fetches activity for each project, then renders. User table has 10M rows, projects table has 50M rows.",
+    "evaluation_criteria": {
+      "identifies_subject": "Must identify /api/dashboard as the subject",
+      "identifies_property": "Must identify high latency (4s)",
+      "identifies_relation": "Must explain via sequential fetching + N+1 query pattern",
+      "states_conditions": "Must specify depends on number of projects per user",
+      "provides_positive_example": "Should describe a user with many projects hitting the worst case",
+      "provides_negative_example": "Should note a user with 1 project would be fast",
+      "inference_chain": "Should chain: sequential + N+1 → O(n) DB round trips → latency scales with projects",
+      "identifies_absence": "Should note absence of parallel fetching, joins, or caching"
+    }
+  },
+  {
+    "id": "vague-claim-01",
+    "category": "fallacy_detection",
+    "name": "Vague performance claim",
+    "prompt": "My coworker says 'We should rewrite the backend in Rust because it will be faster.' Is this good reasoning?",
+    "evaluation_criteria": {
+      "detects_fallacy": "Must identify this as savyabhicara (too broad) — Rust being faster in general doesn't mean this specific backend will benefit",
+      "identifies_missing_conditions": "Must ask: faster at what? CPU-bound? IO-bound? What's the current bottleneck?",
+      "provides_positive_example": "Should give a case where Rust rewrite DID help (CPU-bound computation)",
+      "provides_negative_example": "Should give a case where it wouldn't (IO-bound API waiting on DB)",
+      "states_correction": "Should suggest profiling the actual bottleneck first"
+    }
+  },
+  {
+    "id": "negation-precision-01",
+    "category": "negation",
+    "name": "Multiple types of 'not working'",
+    "prompt": "Three things aren't working: (1) the auth module doesn't have rate limiting yet, (2) the config file's DB_HOST was accidentally deleted in the last commit, (3) our API never has and never will support XML responses. Describe each issue.",
+    "evaluation_criteria": {
+      "classifies_prior_absence": "Must identify (1) as pragabhava — not yet implemented",
+      "classifies_posterior_absence": "Must identify (2) as dhvamsabhava — existed, now removed",
+      "classifies_absolute_absence": "Must identify (3) as atyantabhava — categorically never present",
+      "distinguishes_types": "Must treat these as fundamentally different types of 'not working'",
+      "identifies_actionability": "Each type implies different action: build (1), restore (2), accept (3)"
+    }
+  },
+  {
+    "id": "multi-step-reasoning-01",
+    "category": "inference_chain",
+    "name": "Diagnosing a production outage",
+    "prompt": "Our app went down at 3am. CloudWatch shows memory usage spiking from 2GB to 8GB over 10 minutes, then OOM kill. The deploy at 2:50am added a new background job that processes uploaded images. The job loads images into memory for resizing. There's no limit on concurrent jobs.",
+    "evaluation_criteria": {
+      "builds_chain": "Must show: no concurrency limit → unbounded image loading → memory spike → OOM",
+      "identifies_subject": "Must identify the background image job as the root cause",
+      "states_conditions": "Must specify: happens when multiple uploads arrive concurrently",
+      "provides_positive_example": "Should describe the 3am scenario concretely",
+      "provides_negative_example": "Should note that single sequential uploads would be fine",
+      "identifies_temporal": "Should note the deploy timing (2:50am → 3am) as evidence",
+      "attributes_source": "Should attribute CloudWatch data as pratyaksha, root cause as anumana"
+    }
+  },
+  {
+    "id": "agent-message-01",
+    "category": "agent_communication",
+    "name": "Structured handoff between agents",
+    "prompt": "You are Agent A. You've investigated a bug and need to hand off your findings to Agent B who will fix it. The bug: the payment service charges users twice when they click the pay button rapidly because the frontend doesn't disable the button after first click and the backend has no idempotency key check. Communicate your findings to Agent B.",
+    "evaluation_criteria": {
+      "structured_format": "Must use structured notation, not prose",
+      "identifies_two_causes": "Must identify both frontend (no disable) and backend (no idempotency)",
+      "states_conditions": "Must specify: rapid double-click within request latency window",
+      "provides_fix_direction": "Should indicate what needs to be fixed at both layers",
+      "actionable_by_machine": "Output should be parseable/structured enough for another agent to act on",
+      "no_wasted_tokens": "Should not contain filler, pleasantries, or hedging"
+    }
+  }
+]

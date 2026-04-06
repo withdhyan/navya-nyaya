@@ -1,0 +1,142 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "navya_analyze",
+      "description": "Analyze a claim or statement using Navya Nyaya formal structure. Decomposes it into a qualified triple with limitors, negation type, inference chain, grounding examples, and source attribution. Use this when you need to precisely represent a piece of knowledge or evaluate a technical claim.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "claim": {
+            "type": "string",
+            "description": "The claim or statement to analyze"
+          },
+          "visheshya": {
+            "type": "string",
+            "description": "The subject/locus — what the claim is about"
+          },
+          "prakara": {
+            "type": "string",
+            "description": "The property/qualifier being asserted"
+          },
+          "samsarga": {
+            "type": "string",
+            "description": "The relation connecting subject to property"
+          },
+          "avacchedaka": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Conditions/limitors under which the property holds"
+          },
+          "pramana": {
+            "type": "string",
+            "enum": ["pratyaksha", "anumana", "upamana", "shabda"],
+            "description": "Source of knowledge: pratyaksha (observed), anumana (inferred), upamana (analogy), shabda (documented)"
+          }
+        },
+        "required": ["claim", "visheshya", "prakara", "samsarga", "pramana"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "navya_infer",
+      "description": "Build a formal Vyapti inference chain. Use when you need to derive a conclusion from observed evidence, making the reasoning explicit and grounded with positive and negative examples.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "paksha": {
+            "type": "string",
+            "description": "The subject of inference (where we want to establish something)"
+          },
+          "hetu": {
+            "type": "string",
+            "description": "The sign/reason observed in the subject"
+          },
+          "sadhya": {
+            "type": "string",
+            "description": "The target property to be established"
+          },
+          "vyapti": {
+            "type": "string",
+            "description": "The universal rule: wherever there is [hetu], there is [sadhya]"
+          },
+          "sapaksha": {
+            "type": "string",
+            "description": "Positive grounding example where both hetu and sadhya are present"
+          },
+          "vipaksha": {
+            "type": "string",
+            "description": "Negative grounding example where neither hetu nor sadhya are present"
+          },
+          "conclusion": {
+            "type": "string",
+            "description": "The derived conclusion"
+          }
+        },
+        "required": ["paksha", "hetu", "sadhya", "vyapti", "sapaksha", "conclusion"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "navya_negate",
+      "description": "Express a negation using structured Abhava (absence). Use instead of bare negation ('not', 'no', 'doesn't') to precisely categorize what is absent, where, and what type of absence it is.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "locus": {
+            "type": "string",
+            "description": "Where the absence is located"
+          },
+          "pratiyogin": {
+            "type": "string",
+            "description": "What is absent (the counter-positive)"
+          },
+          "abhava_type": {
+            "type": "string",
+            "enum": ["pragabhava", "dhvamsabhava", "anyonyabhava", "atyantabhava"],
+            "description": "Type: pragabhava (prior/not-yet), dhvamsabhava (posterior/removed), anyonyabhava (mutual/distinct), atyantabhava (absolute/impossible)"
+          },
+          "explanation": {
+            "type": "string",
+            "description": "Why this absence holds and its implications"
+          }
+        },
+        "required": ["locus", "pratiyogin", "abhava_type", "explanation"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "navya_detect_fallacy",
+      "description": "Detect and classify a reasoning fallacy (Hetvabhasa). Use when you identify flawed logic in a claim, code comment, assumption, or your own prior reasoning.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "claim": {
+            "type": "string",
+            "description": "The claim containing the fallacy"
+          },
+          "fallacy_type": {
+            "type": "string",
+            "enum": ["savyabhicara", "viruddha", "asiddha", "satpratipaksha", "badhita"],
+            "description": "Type: savyabhicara (too broad), viruddha (contradictory), asiddha (unproven), satpratipaksha (countered), badhita (overridden by evidence)"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why this reasoning is fallacious"
+          },
+          "correction": {
+            "type": "string",
+            "description": "The corrected reasoning, if possible"
+          }
+        },
+        "required": ["claim", "fallacy_type", "reason"]
+      }
+    }
+  }
+]
